@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Memory - Digital Time Capsule</title>
+    <meta name="description" content="Platform berbagi kenangan kolektif yang hangat dan nostalgik.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1>Golden Memory</h1>
+            <p class="subtitle">A Digital Time Capsule</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="toolbar">
+            <div class="sort-control">
+                <label for="sortMemories">Urutkan:</label>
+                <select id="sortMemories">
+                    <option value="newest_upload">Terbaru Diunggah</option>
+                    <option value="memory_date">Berdasarkan Tanggal Kenangan</option>
+                </select>
+            </div>
+            <button id="openUploadModal" class="btn-primary">
+                <i class="ph ph-plus-circle"></i> Tambah Kenangan
+            </button>
+        </div>
+
+        <div class="masonry-grid" id="memoryGrid">
+            <!-- Cards will be dynamically injected here -->
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Simpan Kenangan Baru</h2>
+                <button class="close-btn" id="closeUploadModal"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="mediaInput">Foto / Video Momen</label>
+                    <div class="file-drop-area" id="fileDropArea">
+                        <i class="ph ph-image"></i>
+                        <p>Klik atau seret file ke sini</p>
+                        <input type="file" id="mediaInput" accept="image/*,video/*" required>
+                    </div>
+                    <div id="mediaPreview" class="media-preview hidden"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateInput">Tanggal Kejadian</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descInput">Cerita di Balik Momen</label>
+                    <textarea id="descInput" rows="4" placeholder="Tuliskan kisah indah dari kenangan ini..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Voice Note (Opsional)</label>
+                    <div class="voice-note-control">
+                        <button type="button" id="recordBtn" class="btn-secondary">
+                            <i class="ph ph-microphone"></i> Rekam Suara
+                        </button>
+                        <input type="file" id="audioUpload" accept="audio/*" class="hidden">
+                        <button type="button" id="uploadAudioBtn" class="btn-secondary">
+                            <i class="ph ph-upload-simple"></i> Unggah Audio
+                        </button>
+                    </div>
+                    <div id="audioPreviewContainer" class="hidden">
+                        <audio id="audioPreview" controls></audio>
+                        <button type="button" id="removeAudio" class="btn-text">Hapus</button>
+                    </div>
+                    <p class="recording-status" id="recordingStatus">Merekam... <span id="recordingTime">00:00</span></p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary full-width">Simpan ke Kapsul Waktu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox">
+        <button class="close-lightbox" id="closeLightbox"><i class="ph ph-x"></i></button>
+        <div class="lightbox-content">
+            <div class="lightbox-media" id="lightboxMedia">
+                <!-- Media injected here -->
+            </div>
+            <div class="lightbox-info">
+                <div class="lightbox-date" id="lightboxDate"></div>
+                <div class="lightbox-desc" id="lightboxDesc"></div>
+                <div class="lightbox-audio-container" id="lightboxAudioContainer">
+                    <!-- Audio player injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
